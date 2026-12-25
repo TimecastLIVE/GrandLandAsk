@@ -405,6 +405,8 @@ public final class GrandLandAskPlugin extends JavaPlugin implements Listener, Ta
                     if (session.parrot != null && session.parrot.isValid()) {
                         p.playSound(session.parrot.getLocation(), Sound.ENTITY_PARROT_AMBIENT, 0.9f, 1.05f);
                     }
+                    getLogger().info("[/ask] " + p.getName() + " asked: \"" + question + "\" -> "
+                        + answer.replace("\r", "").replace("\n", " | "));
                     sendFormattedAnswer(p, answer);
                 } else {
                     String errorMsg = extractJsonField(body, "error");
