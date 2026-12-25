@@ -1,7 +1,9 @@
 name: GrandLandAsk
-version: 1.0.1
+version: 1.0.2
 main: com.grandland.ask.GrandLandAskPlugin
 api-version: '1.21'
+softdepend:
+  - DiscordSRV
 description: Summons a personal Grand Land Helper parrot to answer player questions via /ask (zero Citizens/NMS)
 author: GrandLand
 commands:

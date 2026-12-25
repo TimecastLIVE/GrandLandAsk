@@ -57,6 +57,7 @@ public final class GrandLandAskPlugin extends JavaPlugin implements Listener, Ta
     private long idleTimeoutMs;
     private int requestTimeoutSec;
     private String parrotName;
+    private boolean requireDiscordLink;
 
     // Active personal parrot sessions: player UUID -> session
     private final Map<UUID, ParrotSession> sessions = new ConcurrentHashMap<>();
@@ -102,6 +103,7 @@ public final class GrandLandAskPlugin extends JavaPlugin implements Listener, Ta
         this.idleTimeoutMs = Math.max(10L, getConfig().getLong("idle-timeout-seconds", 60L)) * 1000L;
         this.requestTimeoutSec = Math.max(5, Math.min(60, getConfig().getInt("request-timeout-seconds", 25)));
         this.parrotName = color(getConfig().getString("parrot-name", "&6&lGrand Land Helper"));
+        this.requireDiscordLink = getConfig().getBoolean("require-discord-link", true);
     }
 
     // -------------------- Commands --------------------
@@ -146,6 +148,12 @@ public final class GrandLandAskPlugin extends JavaPlugin implements Listener, Ta
 
         if (bridgeSecret.isEmpty()) {
             player.sendMessage(color("&8[&6Grand Land Helper&8] &cHelper bridge is not configured yet. Try &e/info &cin-game!"));
+            return true;
+        }
+
+        if (requireDiscordLink && !player.hasPermission("grandlandask.admin") && !isDiscordLinked(player.getUniqueId())) {
+            player.sendMessage(color("&8[&6Grand Land Helper&8] &eYou must link your Discord account to use &6/ask&e!"));
+            player.sendMessage(color("&7Run &e/discord link &7(or click &a[Link Discord] &7in &e/info&7) and post the 4-digit code in &b#link-mc-account&7."));
             return true;
         }
 
@@ -352,6 +360,24 @@ public final class GrandLandAskPlugin extends JavaPlugin implements Listener, Ta
     public void onParrotDamage(EntityDamageEvent event) {
         if (isHelperParrot(event.getEntity())) {
             event.setCancelled(true);
+        }
+    }
+
+    private boolean isDiscordLinked(UUID uuid) {
+        if (getServer().getPluginManager().getPlugin("DiscordSRV") == null) {
+            return true; // Fail open only if DiscordSRV isn't installed
+        }
+        try {
+            Class<?> dsrvClass = Class.forName("github.scarsz.discordsrv.DiscordSRV");
+            Object plugin = dsrvClass.getMethod("getPlugin").invoke(null);
+            if (plugin == null) return false;
+            Object linkMgr = plugin.getClass().getMethod("getAccountLinkManager").invoke(plugin);
+            if (linkMgr == null) return false;
+            Object discordId = linkMgr.getClass().getMethod("getDiscordId", UUID.class).invoke(linkMgr, uuid);
+            return discordId != null && !discordId.toString().isEmpty();
+        } catch (Exception e) {
+            getLogger().warning("DiscordSRV link check failed: " + e.getMessage());
+            return false;
         }
     }
 

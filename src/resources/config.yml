@@ -17,3 +17,6 @@ request-timeout-seconds: 25
 
 # Display name above the helper parrot
 parrot-name: "&6&lGrand Land Helper"
+
+# Require players to have linked their Discord account via DiscordSRV (/discord link)
+require-discord-link: true
