@@ -1,0 +1,17 @@
+name: GrandLandAsk
+version: 1.0.0
+main: com.grandland.ask.GrandLandAskPlugin
+api-version: '1.21'
+description: Summons a personal Grand Land Helper parrot to answer player questions via /ask (zero Citizens/NMS)
+author: GrandLand
+commands:
+  ask:
+    description: Summon the Grand Land Helper parrot and ask a question about the server
+    usage: /ask <question|dismiss>
+permissions:
+  grandlandask.use:
+    description: Use /ask to summon the Grand Land Helper parrot
+    default: true
+  grandlandask.admin:
+    description: Reload GrandLandAsk configuration
+    default: op

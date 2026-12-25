@@ -1,0 +1,19 @@
+# GrandLandAsk Configuration
+# Localhost-only HTTP bridge served by GrandLandDiscordBot
+bridge-url: "http://127.0.0.1:25568/ask"
+bridge-secret: ""
+
+# Parrot spawn distance (blocks in front of player)
+spawn-distance: 3.5
+
+# Auto-despawn distance when player walks away (blocks)
+max-distance: 12.0
+
+# Auto-despawn idle timeout after answering (seconds)
+idle-timeout-seconds: 60
+
+# HTTP request timeout (seconds)
+request-timeout-seconds: 25
+
+# Display name above the helper parrot
+parrot-name: "&6&lGrand Land Helper"
